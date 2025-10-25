@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextRewriter Pro - AI-Powered Article Rewriting</title>
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #4cc9f0;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: #5a08a0;
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        nav ul li a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #4361ee, #7209b7);
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: var(--primary);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background: var(--light);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            position: relative;
+            padding: 30px;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 60px;
+            color: rgba(67, 97, 238, 0.1);
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-text {
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            text-align: center;
+            background: linear-gradient(135deg, #3a56d4, #5a08a0);
+            color: white;
+        }
+        
+        .cta h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        /* Tool Section */
+        .tool-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .tool-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .input-area, .output-area {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .input-area textarea, .output-area textarea {
+            height: 300px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            resize: vertical;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        .input-area textarea:focus, .output-area textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .tool-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .tool-actions .btn {
+            flex: 1;
+        }
+        
+        .word-count {
+            margin-top: 10px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* Article Post Section */
+        .article-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .article-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            color: var(--gray);
+        }
+        
+        .article-content {
+            line-height: 1.8;
+            font-size: 18px;
+        }
+        
+        .article-content p {
+            margin-bottom: 20px;
+        }
+        
+        .article-content h2 {
+            margin: 30px 0 15px;
+            color: var(--dark);
+        }
+        
+        .article-content blockquote {
+            border-left: 4px solid var(--primary);
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--gray);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul li a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-col ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 14px;
+        }
+        
+        /* Page Navigation */
+        .page-navigation {
+            display: none;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 0;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0 0 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .page-navigation {
+                display: flex;
+                justify-content: center;
+                margin-top: 30px;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Text<span>Rewriter</span> Pro</a>
+            <nav>
+                <button class="mobile-menu-btn">☰</button>
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#tool" class="nav-link">Rewrite Tool</a></li>
+                    <li><a href="#article" class="nav-link">Article Post</a></li>
+                    <li><a href="#" class="btn">Try For Free</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="container">
+                <h1>Rewrite Articles with AI-Powered Precision</h1>
+                <p>Transform your content while preserving meaning and improving readability with our advanced rewriting tool.</p>
+                <a href="#tool" class="btn">Start Rewriting Now</a>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose Our Rewriting Tool</h2>
+                    <p>Our AI-powered tool helps you create unique, high-quality content in seconds</p>
+                </div>
+                <div class="features-grid">
+                    <div class="card feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Lightning Fast</h3>
+                        <p>Rewrite entire articles in seconds, not hours. Our AI processes text at incredible speeds.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Preserves Meaning</h3>
+                        <p>Our algorithm maintains the original context and meaning while creating unique content.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3>Improves Readability</h3>
+                        <p>Enhance your content with improved sentence structure and vocabulary.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>What Our Users Say</h2>
+                    <p>Join thousands of satisfied users who transformed their content creation process</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="card testimonial-card">
+                        <div class="testimonial-text">
+                            This tool has saved me countless hours of rewriting. The quality of the output is impressive, and it maintains the original meaning perfectly.
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SD</div>
+                            <div class="author-info">
+                                <h4>Sarah Johnson</h4>
+                                <p>Content Marketer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card testimonial-card">
+                        <div class="testimonial-text">
+                            As a blogger, creating unique content regularly was challenging. This tool has been a game-changer for my workflow.
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MD</div>
+                            <div class="author-info">
+                                <h4>Michael Davis</h4>
+                                <p>Professional Blogger</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card testimonial-card">
+                        <div class="testimonial-text">
+                            The rewritten content passes plagiarism checks with flying colors. It's become an essential part of my content strategy.
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">ET</div>
+                            <div class="author-info">
+                                <h4>Emily Thompson</h4>
+                                <p>SEO Specialist</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Transform Your Content?</h2>
+                <p>Join thousands of content creators, marketers, and writers who use our tool to save time and create better content.</p>
+                <a href="#tool" class="btn btn-secondary">Try It Now - It's Free!</a>
+            </div>
+        </section>
+        
+        <!-- Page Navigation for Mobile -->
+        <div class="page-navigation">
+            <a href="#tool" class="btn">Try Rewriting Tool</a>
+            <a href="#article" class="btn btn-secondary">View Sample Article</a>
+        </div>
+    </section>
+
+    <!-- Rewrite Tool Page -->
+    <section id="tool" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>AI Article Rewriter</h2>
+                <p>Paste your text below and let our AI create a unique version while preserving the original meaning</p>
+            </div>
+            
+            <div class="tool-container">
+                <div class="input-area">
+                    <h3>Original Text</h3>
+                    <textarea id="original-text" placeholder="Paste your article or text here...">Artificial intelligence is transforming the way we create content. With advanced algorithms, AI can now understand context, tone, and meaning to generate human-like text. This technology is particularly useful for content creators who need to produce large volumes of unique content quickly. However, it's important to remember that AI tools are assistants, not replacements for human creativity and judgment.</textarea>
+                    <div class="tool-actions">
+                        <button id="rewrite-btn" class="btn">Rewrite Text</button>
+                        <button id="clear-btn" class="btn btn-secondary">Clear</button>
+                    </div>
+                    <div class="word-count">Word count: <span id="input-word-count">0</span></div>
+                </div>
+                
+                <div class="output-area">
+                    <h3>Rewritten Text</h3>
+                    <textarea id="rewritten-text" placeholder="Your rewritten text will appear here..." readonly></textarea>
+                    <div class="tool-actions">
+                        <button id="copy-btn" class="btn">Copy Text</button>
+                        <button id="new-article-btn" class="btn btn-secondary">New Article</button>
+                    </div>
+                    <div class="word-count">Word count: <span id="output-word-count">0</span></div>
+                </div>
+            </div>
+            
+            <!-- Page Navigation for Mobile -->
+            <div class="page-navigation">
+                <a href="#home" class="btn">Back to Home</a>
+                <a href="#article" class="btn btn-secondary">View Sample Article</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Post Page -->
+    <section id="article" class="page">
+        <div class="container">
+            <div class="article-container">
+                <div class="article-header">
+                    <h1>The Future of Content Creation: How AI is Reshaping the Writing Landscape</h1>
+                    <div class="article-meta">
+                        <span>By Alex Morgan</span>
+                        <span>June 15, 2023</span>
+                        <span>5 min read</span>
+                    </div>
+                </div>
+                
+                <div class="article-content">
+                    <p>In recent years, artificial intelligence has made significant strides in the field of content creation. What once seemed like science fiction is now a practical reality, with AI-powered tools capable of generating coherent, contextually appropriate text that rivals human writing.</p>
+                    
+                    <p>The development of sophisticated language models has enabled these systems to understand nuance, tone, and context in ways that were previously impossible. This technological advancement is transforming how businesses and individuals approach content production.</p>
+                    
+                    <h2>The Rise of AI Writing Assistants</h2>
+                    
+                    <p>AI writing assistants have evolved from simple grammar checkers to comprehensive content generation tools. These systems can now help with everything from brainstorming ideas to drafting entire articles. The most advanced models can even adapt their writing style to match specific brand voices or target audiences.</p>
+                    
+                    <blockquote>
+                        "AI is not replacing human writers; it's augmenting their capabilities. The future belongs to those who can effectively collaborate with AI tools."
+                    </blockquote>
+                    
+                    <p>This collaboration between human creativity and machine efficiency is creating new possibilities in content strategy. Marketers can now produce personalized content at scale, while journalists can use AI to quickly analyze data and generate initial drafts.</p>
+                    
+                    <h2>Ethical Considerations in AI Content Creation</h2>
+                    
+                    <p>As with any powerful technology, the rise of AI in content creation brings important ethical questions. Issues of plagiarism, authenticity, and transparency need to be addressed as these tools become more widespread.</p>
+                    
+                    <p>Many industry leaders are advocating for clear guidelines on AI-generated content, including disclosure when articles are primarily written by algorithms. There's also an ongoing discussion about how to ensure these tools don't perpetuate biases present in their training data.</p>
+                    
+                    <p>Despite these challenges, the potential benefits of AI in content creation are substantial. By automating routine writing tasks, these tools free up human creators to focus on strategy, creativity, and complex storytelling that requires genuine human insight.</p>
+                </div>
+                
+                <!-- Page Navigation for Mobile -->
+                <div class="page-navigation">
+                    <a href="#home" class="btn">Back to Home</a>
+                    <a href="#tool" class="btn btn-secondary">Try Rewriting Tool</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>TextRewriter Pro</h3>
+                    <p>Advanced AI-powered article rewriting tool that helps you create unique, high-quality content in seconds.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#tool">Rewrite Tool</a></li>
+                        <li><a href="#article">Sample Article</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 TextRewriter Pro. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+        
+        // Page navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show selected page
+                const targetPage = this.getAttribute('href');
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                document.querySelector(targetPage).classList.add('active');
+                
+                // Close mobile menu if open
+                document.querySelector('nav ul').classList.remove('show');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Rewrite tool functionality
+        const originalTextarea = document.getElementById('original-text');
+        const rewrittenTextarea = document.getElementById('rewritten-text');
+        const rewriteBtn = document.getElementById('rewrite-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const newArticleBtn = document.getElementById('new-article-btn');
+        const inputWordCount = document.getElementById('input-word-count');
+        const outputWordCount = document.getElementById('output-word-count');
+        
+        // Sample rewritten texts for demonstration
+        const sampleRewrites = [
+            "Artificial intelligence is revolutionizing content creation methods. Utilizing sophisticated algorithms, AI can now comprehend context, style, and significance to produce text that appears human-written. This innovation proves especially valuable for content producers requiring substantial amounts of distinctive material rapidly. Nevertheless, it's crucial to recognize that AI instruments serve as aids rather than substitutes for human ingenuity and discernment.",
+            "The landscape of content generation is being reshaped by artificial intelligence. Through advanced computational models, AI systems can interpret situational meaning, emotional tone, and conceptual intent to create authentic-sounding text. This technological advancement provides significant benefits for creators who must generate copious unique content efficiently. That said, we should acknowledge that AI solutions function as supportive tools, not complete replacements for human creative capacity and critical thinking.",
+            "Content creation is undergoing a transformation thanks to artificial intelligence. With cutting-edge algorithmic approaches, AI now possesses the ability to understand contextual nuances, stylistic elements, and semantic meaning to generate text indistinguishable from human writing. This capability offers particular advantages for content developers needing to produce large quantities of original material quickly. However, it's essential to understand that AI technologies act as assistants rather than surrogates for human imagination and judgment."
+        ];
+        
+        // Update word count
+        function updateWordCount() {
+            const inputText = originalTextarea.value;
+            const outputText = rewrittenTextarea.value;
+            
+            inputWordCount.textContent = inputText.trim() === '' ? 0 : inputText.split(/\s+/).length;
+            outputWordCount.textContent = outputText.trim() === '' ? 0 : outputText.split(/\s+/).length;
+        }
+        
+        // Initialize word count
+        updateWordCount();
+        
+        // Rewrite button functionality
+        rewriteBtn.addEventListener('click', function() {
+            const originalText = originalTextarea.value.trim();
+            
+            if (originalText === '') {
+                alert('Please enter some text to rewrite.');
+                return;
+            }
+            
+            // Show loading state
+            rewriteBtn.textContent = 'Rewriting...';
+            rewriteBtn.disabled = true;
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // Select a random sample rewrite for demonstration
+                const randomIndex = Math.floor(Math.random() * sampleRewrites.length);
+                rewrittenTextarea.value = sampleRewrites[randomIndex];
+                
+                // Reset button
+                rewriteBtn.textContent = 'Rewrite Text';
+                rewriteBtn.disabled = false;
+                
+                // Update word count
+                updateWordCount();
+            }, 1500);
+        });
+        
+        // Clear button functionality
+        clearBtn.addEventListener('click', function() {
+            originalTextarea.value = '';
+            rewrittenTextarea.value = '';
+            updateWordCount();
+        });
+        
+        // Copy button functionality
+        copyBtn.addEventListener('click', function() {
+            if (rewrittenTextarea.value.trim() === '') {
+                alert('No text to copy.');
+                return;
+            }
+            
+            rewrittenTextarea.select();
+            document.execCommand('copy');
+            
+            // Visual feedback
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+                copyBtn.textContent = originalText;
+            }, 2000);
+        });
+        
+        // New article button functionality
+        newArticleBtn.addEventListener('click', function() {
+            // Sample articles for demonstration
+            const sampleArticles = [
+                "Search engine optimization (SEO) has become an essential component of digital marketing strategies. By optimizing website content and structure, businesses can improve their visibility in search engine results pages. This increased visibility typically leads to more organic traffic, which often converts better than paid traffic. However, SEO requires ongoing effort as search algorithms continuously evolve.",
+                "Remote work has transformed how companies operate in the digital age. With advancements in communication technology, teams can collaborate effectively from different locations around the world. This shift offers benefits like reduced overhead costs and access to a global talent pool. Nevertheless, it also presents challenges such as maintaining company culture and ensuring work-life balance for employees.",
+                "Sustainable business practices are increasingly important in today's environmentally conscious marketplace. Companies that prioritize sustainability often see benefits including improved brand reputation, customer loyalty, and long-term cost savings. Implementing green initiatives can range from reducing energy consumption to sourcing materials responsibly. These efforts not only help the planet but can also provide competitive advantages."
+            ];
+            
+            // Select a random sample article
+            const randomIndex = Math.floor(Math.random() * sampleArticles.length);
+            originalTextarea.value = sampleArticles[randomIndex];
+            rewrittenTextarea.value = '';
+            updateWordCount();
+        });
+        
+        // Update word count as user types
+        originalTextarea.addEventListener('input', updateWordCount);
+    </script>
+</body>
+</html>
